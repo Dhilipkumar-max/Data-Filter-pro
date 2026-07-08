@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model StudentRecord {
+  id              String   @id @default(cuid())
+  regNo           String   @unique
+  name            String
+  department      String   @default("")
+  gender          String   @default("")
+  dateOfBirth     String   @default("")
+  age             Int      @default(0)
+  studentNumber   String   @default("")
+  collegeMail     String   @default("")
+  personalMail    String   @default("")
+  fatherName      String   @default("")
+  parentNumber    String   @default("")
+  tenPercentage   Float    @default(0)
+  twelvePercentage Float   @default(0)
+  sem1Gpa         Float    @default(0)
+  sem2Gpa         Float    @default(0)
+  sem3Gpa         Float    @default(0)
+  sem4Gpa         Float    @default(0)
+  sem5Gpa         Float    @default(0)
+  sem6Gpa         Float    @default(0)
+  sem7Gpa         Float    @default(0)
+  overallGpa      Float    @default(0)
+  historyOfArrear Int      @default(0)
+  currentArrear   Int      @default(0)
+  totalArrear     Int      @default(0)
+  placed          String   @default("")
+  remarks         String   @default("")
+  additionalData  String   @default("{}")
+  importId        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ImportHistory {
+  id             String   @id @default(cuid())
+  fileName       String
+  fileSize       Int      @default(0)
+  totalRecords   Int      @default(0)
+  insertedCount  Int      @default(0)
+  updatedCount   Int      @default(0)
+  skippedCount   Int      @default(0)
+  failedCount    Int      @default(0)
+  errorReport    String   @default("[]")
+  status         String   @default("completed")
+  createdAt      DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String   @default("")
+  entityId  String   @default("")
+  details   String   @default("{}")
+  createdAt DateTime @default(now())
+}
+
+model SavedFilter {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  filterData  String
+  isPinned    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AppSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
